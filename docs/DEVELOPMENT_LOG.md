@@ -29,3 +29,21 @@ A convolution, backward pass and optimizer update succeeded on MPS and CPU. The
 layer inspection corrected the draft shape analysis. Index 17 is a convolution
 and replacing it leaves a 256 × 7 × 7 activation. See the walkthrough and command
 history for details. Next, prepare the Tongji dataset validator.
+
+## Steps 02–06 — Tongji data, preprocessing and split
+
+**Time** 2026-12-12 10:44:31 IST
+**Status** ROI baseline data COMPLETED. ROI-LAnet benchmark PENDING.
+
+Downloaded the published ROI archive, checked the archive paths before extraction,
+and scanned all 12,000 decoded 128 × 128 images. There were no missing files,
+corrupt images, invalid labels or pixel duplicates. The split has 3,840 training,
+960 identification validation, 4,800 identification test, 1,200 verification
+calibration and 1,200 verification test images. Added the logger, manifest, transforms,
+EDA and preprocessing notebooks, ROI-LAnet tensor model, and alignment geometry.
+
+The release supplies palm classes and collection sessions. Subject links and palm
+side were unavailable in the verified naming model. Verification is palm-disjoint.
+The notebook source leaves image outputs blank for private local execution.
+See the command history for validation commands. Continue with classifier training
+and evaluate full-hand capture independently.

@@ -19,3 +19,12 @@ torchvision, Pillow and pytest with `.venv/bin/python -m pip install`.
 The project interpreter passed `-m pip check`, `-m src.config` on
 MPS, and `-m src.config --device cpu`. An inline torchvision forward
 pass verified the layer replacement discussed in the project plan.
+
+## Steps 02–06 · 2026-12-12 10:44:31 IST
+
+From the repo, opened the publisher's Drive link, downloaded the official 98,291,177-byte
+ROI archive, and listed and checked its entries with `bsdtar -tf`. Used
+`bsdtar -xf data/raw/ROI.rar -C data/roi` and `.venv/bin/python -m src.dataset`.
+The scan recovered 600 palms and two equal-size sessions. An inline split check
+verified counts and exact duplicate protection. `python -m pytest -q` verified
+preprocessing, manifest, split and ROI alignment cases, plus later components.
