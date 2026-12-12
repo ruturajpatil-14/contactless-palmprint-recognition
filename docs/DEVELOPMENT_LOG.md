@@ -18,3 +18,14 @@ lacked the report file. It was supplied before analysis.
 threshold concern different evaluation protocols and feature spaces.
 
 **Remaining work** Verify device operations, then prepare the dataset workflow.
+
+## Step 01 — Native environment and shape checks
+
+**Time** 2026-12-12 10:36:14 IST
+**Status** COMPLETED
+
+Added pinned Python dependencies and src/config.py in an isolated virtual environment.
+A convolution, backward pass and optimizer update succeeded on MPS and CPU. The
+layer inspection corrected the draft shape analysis. Index 17 is a convolution
+and replacing it leaves a 256 × 7 × 7 activation. See the walkthrough and command
+history for details. Next, prepare the Tongji dataset validator.
