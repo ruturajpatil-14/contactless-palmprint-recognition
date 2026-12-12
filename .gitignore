@@ -19,3 +19,5 @@ __pycache__/
 *.npz
 /logs/*.log
 !/logs/development.log
+*.task
+*.tflite

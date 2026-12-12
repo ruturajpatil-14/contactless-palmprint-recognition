@@ -47,3 +47,21 @@ side were unavailable in the verified naming model. Verification is palm-disjoin
 The notebook source leaves image outputs blank for private local execution.
 See the command history for validation commands. Continue with classifier training
 and evaluate full-hand capture independently.
+
+## Steps 07–15 — CNN baselines, verification and tracking
+
+**Time** 2026-12-12 10:51:18 IST
+**Status** Three comparable one-epoch baselines COMPLETED. Longer MobileNetV2 run IN PROGRESS.
+
+Implemented the three torchvision backbones, single-run training and atomic
+checkpoint saving, unit embeddings, matching, independent ROIs evaluation and
+the comparison notebook. Logged the three evaluated baselines to local MLflow.
+The models train on the same 480 classes and run on MPS. Each verification group
+uses a single Session 1 enrollment image per palm and 600 later probes.
+First-trial results showed different rankings for identification and verification.
+A longer MobileNetV2 fine-tuning run is ongoing under a separate checkpoint path.
+
+See the command history for real training, evaluation and tracking commands.
+The first ResNet18 evaluation averaged gallery captures. It was rerun with
+one capture to match the application and the other baselines. Earlier values
+remain in the ignored runtime log as preliminary measurements.

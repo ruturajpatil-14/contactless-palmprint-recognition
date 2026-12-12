@@ -28,3 +28,13 @@ ROI archive, and listed and checked its entries with `bsdtar -tf`. Used
 The scan recovered 600 palms and two equal-size sessions. An inline split check
 verified counts and exact duplicate protection. `python -m pytest -q` verified
 preprocessing, manifest, split and ROI alignment cases, plus later components.
+
+## Steps 07–15 · 2026-12-12 10:51:18 IST
+
+Ran `python -m src.train --model NAME --epochs 1 --batch-size 32` and
+`python -m src.evaluate --model NAME --batch-size 32` for resnet18, vgg16
+and mobilenet_v2. All trained with ImageNet weights and saved checkpoints.
+Evaluation generated both distance policies, independent FAR/FRR and EER,
+multiclass metrics, confidence-free latency measurements, and plots.
+Used `python -m src.track --model NAME` after the evaluated runs and confirmed
+three local run IDs. The fine-tuning command appears in the README.
