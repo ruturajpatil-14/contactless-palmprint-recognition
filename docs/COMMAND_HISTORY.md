@@ -1,0 +1,12 @@
+# Command history
+
+## Step 00 · 2026-12-12 10:35:09 IST
+
+Working directory was the active Contactless Palmprint Recognition repository.
+
+| Command | Purpose and observed result |
+| --- | --- |
+| `git status --short --branch`, `git log -3 --oneline`, `git remote -v` | Unborn master branch, no commits, no remote. The explicit Desktop directory was empty and had no Git metadata. |
+| `sw_vers`, `uname -m`, `sysctl -n hw.memsize hw.model`, `df -h .`, `git --version` | macOS 27.2.1 on arm64 Mac14,2, 8 GiB RAM, 44 GiB available, Git 2.55.0. |
+| `/opt/homebrew/bin/python3.11 --version` and interpreter probe | Native ARM64 Python 3.11.17. The original shell default belonged to another project's environment. |
+| Bundled `pdfinfo`, `pdftotext -layout`, and `pdftoppm` | Extracted text and rendered key pages of the 62-page original report outside Git. |
