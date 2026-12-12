@@ -2,3 +2,5 @@
 2026-12-12 10:36:14 IST | INFO | Step 01 PyTorch smoke checks passed on MPS and CPU
 2026-12-12 10:44:31 IST | INFO | Official ROI validation passed for 12000 images in 600 palm classes
 2026-12-12 10:51:18 IST | INFO | Three measured Tongji CNN baselines and MLflow records completed
+2026-12-12 10:51:52 IST | INFO | Local browser test passed enrollment, matching, rejection and deletion
+2026-12-12 10:57:03 IST | INFO | Full-hand capture benchmark and fine-tuned MobileNetV2 evaluation completed

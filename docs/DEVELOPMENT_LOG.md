@@ -65,3 +65,43 @@ See the command history for real training, evaluation and tracking commands.
 The first ResNet18 evaluation averaged gallery captures. It was rerun with
 one capture to match the application and the other baselines. Earlier values
 remain in the ignored runtime log as preliminary measurements.
+
+## Steps 16–17 and 20 — Local app, database and tests
+
+**Time** 2026-12-12 10:51:52 IST
+**Status** Aligned ROI application and unit tests COMPLETED. Full-hand evaluation IN PROGRESS.
+
+Implemented the SQLite template store, all five Streamlit sections and a
+localhost-only configuration. Enrollment and verification use separate widgets
+and require the exact checkpoint plus calibration. The application supports
+single and bulk deletion. The headless Chrome browser exercised a synthetic
+ROI through enrollment, same-image acceptance, unknown claim rejection and
+deletion in a temporary store. This tests the workflow. Experimental biometric
+quality is measured separately on the permitted Tongji release.
+
+All thirteen unit tests passed and notebook cells ran without committing any
+image output. See Troubleshooting for the browser interaction and numerical
+test corrections. Finish dataset capture calibration, then repeat the suite
+and inspect staged files.
+
+## Steps 18–22 — Final experiments and repository audit
+
+**Time** 2026-12-12 10:57:03 IST
+**Status** Local prototype, measured experiments and audit COMPLETED.
+Physical webcam PENDING. Trained ROI-LAnet validation BLOCKED.
+Optional FastAPI, Docker and GAN augmentation SKIPPED.
+
+Ran four epochs of MobileNetV2 fine-tuning and evaluated the best checkpoint
+on independent test data. The model reached 67.85% later-session identification
+accuracy and 8.00% verification EER on official ROIs. Tracked the run in local
+MLflow alongside the baselines. Validated all 12,000 original TIFF captures
+and evaluated full-hand MediaPipe capture on the held-out palm groups. The
+test scored 390 of 600 planned genuine probe attempts. Checked the capture
+path in Chrome with a permitted Tongji TIFF without writing an enrollment.
+See README and the runtime logs for aggregate candidate and baseline results.
+
+The tracked files contain source, notebooks without outputs, documentation
+and an application home screenshot. All 14 tests passed. Test fixtures use
+synthetic arrays and temporary databases.
+The remaining work is described in Project Status, including cross-device
+capture and trained ROI-LAnet evaluation.

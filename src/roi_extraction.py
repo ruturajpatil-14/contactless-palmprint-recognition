@@ -36,6 +36,8 @@ def align_from_landmarks(image, source, canonical, size=112):
     for points in (source, canonical):
         if points.shape != (9, 2) or not np.isfinite(points).all() or (np.abs(points) > 1).any():
             raise ValueError("Provide nine finite (x, y) landmark pairs in [-1, 1].")
+    if any(np.linalg.matrix_rank(points - points.mean(axis=0)) < 2 for points in (source, canonical)):
+        raise ValueError("Landmarks do not define a stable warp.")
     if size < 2:
         raise ValueError("ROI edge length must be at least two pixels.")
     # Solve the inverse map from normalized output points to original image coordinates.
@@ -107,10 +109,22 @@ def capture_palm(image, landmarker):
     """Detect one hand and return an aligned crop plus the pixel coordinates."""
     import mediapipe as mp
 
-    frame = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(image.convert("RGB")))
+    if min(image.size) < 48:
+        raise ValueError("Use a full-hand frame of at least 48 pixels on its shortest edge.")
+    # Bound detector memory, then map landmarks from the square input back to the capture.
+    detector_image = image.convert("RGB")
+    detector_image.thumbnail((1024, 1024), Image.Resampling.BILINEAR)
+    edge = max(detector_image.size)
+    offset = ((edge - detector_image.width) // 2, (edge - detector_image.height) // 2)
+    square = Image.new("RGB", (edge, edge))
+    square.paste(detector_image, offset)
+    frame = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(square))
     result = landmarker.detect(frame)
     if len(result.hand_landmarks) != 1:
         raise ValueError("The detector needs one visible open hand.")
-    points = np.array([(point.x * image.width, point.y * image.height)
+    scale_x = image.width / detector_image.width
+    scale_y = image.height / detector_image.height
+    points = np.array([((point.x * edge - offset[0]) * scale_x,
+                        (point.y * edge - offset[1]) * scale_y)
                        for point in result.hand_landmarks[0]])
     return palm_crop(image, points), points

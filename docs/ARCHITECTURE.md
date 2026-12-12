@@ -1,6 +1,6 @@
 # Architecture
 
-The two pipelines below describe the planned system.
+The two pipelines below describe the dataset and local application workflows.
 
 ```mermaid
 flowchart TD
@@ -16,8 +16,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Consenting user's image] --> B[Check image quality]
-    B --> C[Extract aligned palm ROI]
+    A[Consenting user's image] --> B[Use provided ROI or align full hand]
+    B --> C[Check palm ROI quality]
     C --> D[Apply checkpoint preprocessing]
     D --> E[Extract an embedding]
     E --> F[Score against claimed enrollment]

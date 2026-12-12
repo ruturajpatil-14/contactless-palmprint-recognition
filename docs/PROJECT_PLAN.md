@@ -23,7 +23,7 @@ Rebuild a local, consent-based academic prototype. Start with provided Tongji RO
 
 ### Result provenance
 
-- The Tongji results and the remaining columns of report Table 1 match rows in Jia et al., Table 10 (separate-session mode), with selected VGG entries. The reported MobileNet value is traceable to MobileNetV2. The report's prose reverses the HFUT ranking, rounds the PolyU M_B MobileNet result to 100%, and switches VGG and ResNet for PolyU M_N.
+- The Tongji results and the remaining columns of report Table 1 match rows in Jia et al., Table 10 (separate-session mode), with selected VGG entries. The Tongji VGG16 entry shown in the report is the first of Jia et al.'s two VGG16 runs (learning rates 5 × 10⁻⁵ and 10⁻⁵). The reported MobileNet value is traceable to MobileNetV2. The report's prose reverses the HFUT ranking, rounds the PolyU M_B MobileNet result to 100%, and switches VGG and ResNet for PolyU M_N.
 - The four rows of report Table 2 match Ali et al., Table 3, which uses 2D locality preserving projection and Euclidean distance. Its caption says five beta settings despite four rows. The conclusion cites beta 50, while beta 100 has the same FAR and a lower FRR. Neither the threshold nor the resulting error rates can be attributed to a reconstructed CNN without new measurements.
 - GAN synthesis, cross-domain robustness and production-style use cases remain unverified. Keep the GAN experiment optional. Record independently measured results with weights, split, protocol, and run identity.
 
